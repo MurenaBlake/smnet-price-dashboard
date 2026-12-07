@@ -1,0 +1,269 @@
+/* SMNET design tokens - measured from smnet.vn (Nov 2026).
+   :host = inside WordPress the app lives in a shadow root (main.jsx), where :root doesn't reach. */
+:root, :host {
+  --navy: #061629;        /* dark CTA, hero */
+  --ink: #14243d;         /* main text on shop pages */
+  --slate: #374b59;       /* body text */
+  --muted: #6a7c90;       /* captions */
+  --faint: #91a0af;       /* crossed-out prices */
+  --cyan: #00aeef;        /* primary brand */
+  --cyan-deep: #008dc3;
+  --price: #007eb8;       /* SMNET price blue */
+  --sky: #eaf8fe;
+  --page: #f5f8fb;
+  --topbar: #f7fafc;
+  --line: #dce8ef;        /* card borders */
+  --line-cyan: #cfe8f4;   /* panel borders */
+  --green: #168a48;  --green-bg: #eaf9f0;
+  --red: #c2392f;    --red-bg: #fdeeec;
+  --amber: #a15c00;  --amber-bg: #fff3e0;
+  --blue-pill: #176b90; --blue-pill-bg: #eef8fd;
+  --shadow: 0 12px 30px rgba(0, 133, 187, 0.07);
+  --font: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body, .smnet-app { font-family: var(--font); color: var(--slate); background: var(--page); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: var(--cyan-deep); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; }
+:focus-visible { outline: 3px solid rgba(0, 174, 239, .45); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---- header (top bar + white nav bar, like smnet.vn) ---- */
+.topbar { background: var(--topbar); border-bottom: 1px solid #eef3f7; font-size: 12.5px; color: var(--muted); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 38px; gap: 16px; }
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 6px; vertical-align: 1px; }
+.status-dot.warning { background: #e0a100; }
+.status-dot.failed { background: var(--red); }
+.status-dot.running { background: var(--cyan); }
+.lang { display: inline-flex; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+.lang button { border: 0; background: none; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 750; color: var(--muted); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+/* the VAT switch (0.20): one line each, a little tighter */
+.lang.vat button { white-space: nowrap; padding: 2px 8px; }
+.header-right { flex-shrink: 0; }
+
+.header { background: #fff; border-bottom: 1px solid #eef3f7; position: sticky; top: 0; z-index: 10; }
+.header .wrap { display: flex; align-items: center; min-height: 72px; gap: 8px 24px; flex-wrap: wrap; }
+/* 0.22.1: when the menu, the status, the VAT and the language switches do not fit in one line (English, a narrow
+   window, the WordPress side menu open) the right-hand group moves to a second line instead of being cut off */
+.header .wrap > .header-right { padding: 6px 0; }
+.header .wrap { max-width: 1680px; }      /* one line whenever the window allows it */
+.logo { display: flex; align-items: center; gap: 12px; color: var(--navy); }
+.logo img { height: 40px; width: auto; display: block; }
+.logo .wordmark { font-size: 30px; font-weight: 850; font-style: italic; color: var(--cyan); letter-spacing: -1px; }
+.logo .product { font-size: 13px; font-weight: 750; color: var(--muted); border-left: 1px solid var(--line); padding-left: 12px; line-height: 1.2; }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a { white-space: nowrap; color: #1b2638; font-weight: 720; font-size: 15px; padding: 10px 14px; border-radius: 10px; }
+.nav a:hover { background: var(--sky); text-decoration: none; }
+.nav a.active { color: var(--cyan-deep); background: var(--sky); }
+.count { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 6px; border-radius: 999px; background: var(--cyan); color: #fff; font-size: 12px; font-weight: 800; text-align: center; line-height: 20px; }
+
+/* ---- buttons ---- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 10px; border: 1px solid transparent; font-size: 14px; font-weight: 760; cursor: pointer; white-space: nowrap; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn-primary { background: var(--cyan); color: #fff; box-shadow: 0 8px 22px rgba(0, 174, 239, .18); }
+.btn-primary:hover:not(:disabled) { background: var(--cyan-deep); }
+.btn-dark { background: var(--navy); color: #fff; }
+.btn-dark:hover:not(:disabled) { background: #0f2742; }
+.btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan-deep); }
+.btn-danger-ghost { background: #fff; color: var(--red); border-color: #f2c9c4; }
+.btn-danger-ghost:hover:not(:disabled) { background: var(--red-bg); }
+.btn-sm { height: 34px; padding: 0 12px; font-size: 13px; border-radius: 9px; }
+.btn-link { background: none; border: 0; color: var(--muted); font-weight: 700; cursor: pointer; padding: 0 6px; }
+
+/* ---- hero band with the price-position bar ---- */
+.hero { color: #fff; background:
+    radial-gradient(circle at 12% 16%, rgba(0, 174, 239, .24), transparent 30%),
+    radial-gradient(circle at 88% 18%, rgba(90, 219, 255, .14), transparent 32%),
+    linear-gradient(180deg, #061629 0%, #0a2340 100%); padding: 36px 0 40px; }
+.hero h1 { margin: 0; font-size: 32px; font-weight: 780; letter-spacing: -1.1px; line-height: 1.15; }
+.hero .lead { margin: 6px 0 26px; color: #b7c8d9; font-size: 15px; }
+.position { display: flex; height: 64px; border-radius: 14px; overflow: hidden; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); }
+.position button { border: 0; color: #fff; text-align: left; padding: 10px 14px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; min-width: 0; transition: filter .15s; }
+.position button:hover { filter: brightness(1.12); }
+.position button[aria-pressed="true"] { box-shadow: inset 0 -4px 0 #fff; }
+.position .v { font-size: 22px; font-weight: 850; line-height: 1; }
+.position .l { font-size: 12px; font-weight: 700; opacity: .9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; }
+.seg-up { background: #d64b3f; } .seg-eq { background: #3b5873; } .seg-down { background: #1e9a5c; } .seg-na { background: rgba(255, 255, 255, .08); color: #c7d5e2 !important; }
+.hero .legend { display: flex; justify-content: space-between; margin-top: 10px; font-size: 12.5px; color: #9fb3c7; gap: 16px; flex-wrap: wrap; }
+
+/* ---- search + filters (like smnet.vn's search box) ---- */
+.toolbar { margin-top: -26px; background: #fff; border: 1px solid var(--line-cyan); border-radius: 18px; box-shadow: var(--shadow); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.search { display: flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.search input { flex: 1; border: 0; padding: 0 16px; height: 46px; font: inherit; color: var(--ink); min-width: 0; }
+.search input:focus { outline: none; }
+.search:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 174, 239, .15); }
+.search .btn { border-radius: 0; height: 46px; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chip { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; height: 32px; padding: 0 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.chip:hover { border-color: var(--cyan); }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.chip .n { opacity: .7; font-weight: 600; margin-left: 4px; }
+.filters select { height: 32px; border-radius: 999px; border: 1px solid var(--line); padding: 0 12px; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: #fff; }
+.filters .spacer { flex: 1; }
+.filters .meta { font-size: 13px; color: var(--muted); }
+
+/* ---- panels & tables ---- */
+.panel { background: #fff; border: 1px solid var(--line-cyan); border-radius: 18px; box-shadow: var(--shadow); }
+.panel-head { padding: 16px 20px; border-bottom: 1px solid #eef3f7; font-weight: 800; color: var(--ink); font-size: 15px; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; font-size: 12px; font-weight: 800; color: var(--muted); padding: 12px 14px; border-bottom: 1px solid var(--line); background: #fbfdfe; white-space: nowrap; }
+.table td { padding: 12px 14px; border-bottom: 1px solid #eef3f7; vertical-align: middle; color: var(--ink); }
+.table tr:last-child td { border-bottom: 0; }
+.table .r { text-align: right; }
+.table .site { font-weight: 800; white-space: nowrap; }
+.table tbody tr.row-link { cursor: pointer; }
+.table tbody tr.row-link:hover td { background: #f6fbfe; }
+.table-scroll { overflow-x: auto; }
+
+.pname { font-weight: 700; color: var(--ink); max-width: 430px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.code { display: inline-block; margin-top: 3px; font-size: 12px; font-weight: 700; color: var(--blue-pill); background: var(--blue-pill-bg); border-radius: 6px; padding: 1px 7px; }
+.price { color: var(--price); font-weight: 850; }
+.price-del { color: var(--faint); text-decoration: line-through; font-size: 12.5px; font-weight: 600; }
+.sub { font-size: 12.5px; color: var(--muted); }
+.comp-price { font-weight: 700; color: var(--ink); }
+.comp-price.oos { color: var(--faint); text-decoration: line-through; }
+
+/* ---- pills (same shape as smnet.vn "Còn hàng" / "Hóa đơn VAT") ---- */
+.pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.pill-red { background: var(--red-bg); color: var(--red); }
+.pill-green { background: var(--green-bg); color: var(--green); }
+.pill-grey { background: #eef2f6; color: #4c5f72; }
+.pill-amber { background: var(--amber-bg); color: var(--amber); }
+.pill-blue { background: var(--blue-pill-bg); color: var(--blue-pill); }
+.gap { font-weight: 850; }
+.gap.up { color: var(--red); } .gap.down { color: var(--green); }
+
+.pager { display: flex; align-items: center; gap: 10px; justify-content: flex-end; padding: 14px 20px; border-top: 1px solid #eef3f7; font-size: 13px; color: var(--muted); }
+.empty { padding: 48px 20px; text-align: center; color: var(--muted); }
+.notice { margin: 24px 0; padding: 14px 18px; border-radius: 12px; background: var(--red-bg); color: var(--red); font-weight: 600; }
+.notice-amber { background: var(--amber-bg); color: var(--amber); }   /* 0.24.1: a competitor that could not be read */
+
+/* ---- product page ---- */
+.page-title { font-size: 26px; font-weight: 800; color: var(--ink); letter-spacing: -.5px; margin: 10px 0 4px; line-height: 1.25; }
+.crumb { font-size: 13px; font-weight: 700; }
+.grid-2 { display: grid; grid-template-columns: 340px 1fr; gap: 20px; margin-top: 20px; }
+.buy { padding: 20px; }
+.caption { font-size: 12px; font-weight: 800; color: var(--muted); }
+.big-price { font-size: 30px; font-weight: 900; color: var(--price); line-height: 1.15; margin: 4px 0; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.versus { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.versus .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 6px; }
+.versus .row strong { color: var(--ink); }
+.versus .gap { font-size: 22px; }
+.chart-box { padding: 20px; }
+details.raw { margin-top: 20px; }
+details.raw summary { cursor: pointer; font-weight: 700; color: var(--muted); font-size: 13px; }
+
+/* ---- review page: SMNET vs competitor, side by side ---- */
+.intro { color: var(--muted); font-size: 14px; max-width: 78ch; margin: 20px 0 16px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 16px; }
+.pairs { display: flex; flex-direction: column; gap: 12px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 15px; overflow: hidden; }
+.pair .side { padding: 14px 18px; min-width: 0; }
+.pair .side + .side { border-left: 1px dashed var(--line); }
+.pair .who { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+.pair .who.smnet { color: var(--cyan-deep); }
+.pair .title { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.pair .actions { display: flex; flex-direction: column; gap: 8px; justify-content: center; padding: 14px 18px; background: #fbfdfe; border-left: 1px solid var(--line); min-width: 190px; }
+.pair .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.pair .why { margin-top: 8px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.pair .why.warn { color: var(--red); font-weight: 700; }
+.tabs .chip-sub { margin-left: 8px; border-style: dashed; }
+mark.hit { background: #fff1b8; color: inherit; border-radius: 3px; padding: 0 1px; }
+
+/* ---- cleaner layout (Nov 2026): one header bar, competitor tabs, one-row toolbar ---- */
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.run-status { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.nav { margin-left: 0; }
+/* title on its own line, competitor tabs always on the row below: the same in VI and EN
+   (side by side, the wider English title pushed the tabs down and Vietnamese did not) */
+.hero-top { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+.site-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.site-tabs button { border: 1px solid rgba(255, 255, 255, .22); background: transparent; color: #d5e2ee; border-radius: 999px; height: 32px; padding: 0 13px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.site-tabs button:hover { border-color: #fff; color: #fff; }
+.site-tabs button[aria-selected="true"] { background: #fff; border-color: #fff; color: var(--navy); }
+.toolbar { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 12px 14px; }
+.search-input { flex: 1 1 260px; min-width: 0; height: 42px; border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; font: inherit; color: var(--ink); }
+.search-input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 174, 239, .15); }
+.toolbar select { height: 34px; border-radius: 999px; border: 1px solid var(--line); padding: 0 12px; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: #fff; }
+.toolbar .meta { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.link { border: 0; background: none; padding: 0; font: inherit; color: var(--cyan-deep); font-weight: 700; cursor: pointer; }
+.link:hover { text-decoration: underline; }
+.tabs { flex-wrap: wrap; align-items: flex-start; margin-top: 24px; }
+.help { margin-left: auto; font-size: 13px; color: var(--muted); max-width: 46ch; }
+.help summary { cursor: pointer; font-weight: 700; color: var(--cyan-deep); text-align: right; list-style: none; height: 32px; line-height: 32px; }
+.help summary::-webkit-details-marker { display: none; }
+.help summary::before { content: "? "; }
+.help p { margin: 6px 0 0; }
+
+/* a competitor tab is loading: the old numbers stay, slightly faded */
+.busy { opacity: .55; transition: opacity .15s; pointer-events: none; }
+/* a small turning circle next to "Đang lưu…" (0.19.1) */
+.spinner { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
+
+/* ---- "Thay đổi" page ---- */
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.page-head h1 { margin: 0; font-size: 26px; font-weight: 800; color: var(--ink); letter-spacing: -.5px; }
+.page-head select, .chip-select { height: 34px; border-radius: 999px; border: 1px solid var(--line); padding: 0 12px; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: #fff; }
+.chip-select { margin-left: auto; }
+.chg { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.site-smnet { color: var(--cyan-deep); }
+.table td .pill { margin-top: 4px; }
+/* Overview: price suggestions inside the comparison table - two quiet cells per row */
+.sug-tabs { margin: 14px 2px 10px; align-items: center; flex-wrap: wrap; }
+.sug-label { font-size: 13px; font-weight: 800; color: var(--muted); margin-right: 4px; }
+.sug-price { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.table.has-sug .pname { max-width: 320px; }          /* room for the two suggestion cells */
+.table.has-sug td, .table.has-sug th { padding-left: 10px; padding-right: 10px; }
+.table td.sug-do { width: 1%; white-space: nowrap; text-align: left; padding-left: 16px; padding-right: 14px; }
+.sug-actions { display: flex; gap: 6px; margin-top: 8px; }
+.sug-actions .btn { height: 28px; padding: 0 11px; font-size: 12.5px; border-radius: 999px; box-shadow: none; }
+.sug-error { margin-top: 8px; white-space: normal; max-width: 220px; }
+
+/* Tự động page: three cards (prices / matches / duplicates), each with its piles as big numbers */
+.auto-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+.auto-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.auto-card { padding: 18px 20px; }
+.auto-title { font-weight: 800; color: var(--ink); font-size: 15px; margin-bottom: 12px; }
+.auto-nums { display: flex; gap: 22px; }
+.auto-num { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+.auto-num b { font-size: 30px; line-height: 1.1; letter-spacing: -.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.auto-num.green b { color: var(--green); }
+.auto-num.amber b { color: var(--amber); }
+.auto-num a { text-decoration: none; }
+.auto-num a:hover b { text-decoration: underline; }
+.auto-note { margin-top: 12px; }
+
+@media (max-width: 900px) {
+  .auto-cards { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .pair { grid-template-columns: 1fr; }
+  .pair .side + .side, .pair .actions { border-left: 0; border-top: 1px dashed var(--line); }
+  .pair .actions { flex-direction: row; }
+  .logo .product { display: none; }
+  .run-status { display: none; }
+  .header .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 6px; }
+  .nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .nav a { flex-shrink: 0; }
+  .hero-top { margin-bottom: 16px; }
+  .header .wrap { gap: 12px; }
+  .nav a { padding: 8px 10px; font-size: 14px; }
+  .wrap { padding: 0 16px; }
+  .position .l { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* 1.0 (7 Dec 2026): Tự động's rules table - label column narrow, rows compact */
+.rules-panel { margin: 6px 0 14px; overflow: hidden; }
+.rules th { width: 1%; white-space: nowrap; padding: 8px 16px; border-bottom: 1px solid #eef3f7; background: #fbfdfe; vertical-align: top; }
+.rules td { padding: 8px 16px; font-size: 13.5px; }
+.rules tr:last-child th { border-bottom: 0; }
